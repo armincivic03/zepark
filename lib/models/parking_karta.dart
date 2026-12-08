@@ -1,5 +1,3 @@
-import 'package:flutter/cupertino.dart';
-
 class ParkingKarta {
   final String id;
   final String voziloId;
@@ -27,7 +25,7 @@ class ParkingKarta {
     required this.jeDnevna,
   });
 
-  bool get jeAktiva => DateTime.now().isBefore(vrijemeIsteka);
+  bool get jeAktivna => DateTime.now().isBefore(vrijemeIsteka);
 
   ParkingKarta copyWith({
     DateTime? vrijemeIsteka,
@@ -46,37 +44,37 @@ class ParkingKarta {
       ukupnaCijena: ukupnaCijena ?? this.ukupnaCijena,
       jeDnevna: jeDnevna,
     );
+  } // <-- ova zagrada je nedostajala
 
-    Map<String, dynamic> toMap(){
-      return{
-        'id': id,
-        'voziloId': voziloId,
-        'voziloNaziv': voziloNaziv,
-        'registracija': registracija,
-        'zonaId': zonaId,
-        'zonaNaziv': zonaNaziv,
-        'ulica': ulica,
-        'vrijemePocetka': vrijemePocetka.toIso8601String(),
-        'vrijemeIsteka': vrijemeIsteka?.toIso8601String(),
-        'ukupnaCijena': ukupnaCijena,
-        'jeDnevna': jeDnevna,
-      };
-    }
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'voziloId': voziloId,
+      'voziloNaziv': voziloNaziv,
+      'registracija': registracija,
+      'zonaId': zonaId,
+      'zonaNaziv': zonaNaziv,
+      'ulica': ulica,
+      'vrijemePocetka': vrijemePocetka.toIso8601String(),
+      'vrijemeIsteka': vrijemeIsteka.toIso8601String(),
+      'ukupnaCijena': ukupnaCijena,
+      'jeDnevna': jeDnevna,
+    };
+  }
 
-    factory ParkingKarta.fromMap(Map<dynamic, dynamic> map){
-      return ParkingKarta(
-        id: map['id'],
-        voziloId: map['voziloId'],
-        voziloNaziv: map['voziloNaziv'],
-        registracija: map['registracija'],
-        zonaId: map['zonaId'],
-        zonaNaziv: map['zonaNaziv'],
-        ulica: map['ulica'],
-        vrijemePocetka: DateTime.parse(map['vrijemePocetka']),
-        vrijemeIsteka: DateTime.parse(map['vrijemeIsteka']),
-        ukupnaCijena: (map['ukupnaCijena'] as num).toDouble(),
-        jeDnevna: map['jeDnevna'],
-      );
-    }
+  factory ParkingKarta.fromMap(Map<dynamic, dynamic> map) {
+    return ParkingKarta(
+      id: map['id'],
+      voziloId: map['voziloId'],
+      voziloNaziv: map['voziloNaziv'],
+      registracija: map['registracija'],
+      zonaId: map['zonaId'],
+      zonaNaziv: map['zonaNaziv'],
+      ulica: map['ulica'],
+      vrijemePocetka: DateTime.parse(map['vrijemePocetka']),
+      vrijemeIsteka: DateTime.parse(map['vrijemeIsteka']),
+      ukupnaCijena: (map['ukupnaCijena'] as num).toDouble(),
+      jeDnevna: map['jeDnevna'],
+    );
   }
 }
