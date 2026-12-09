@@ -6,7 +6,7 @@ import '../models/parking_karta.dart';
 import '../models/parking_zona.dart';
 import '../models/vozilo.dart';
 import '../providers/balans_provider.dart';
-import '../providers/karte provider.dart';
+import '../providers/karte_provider.dart';
 import '../providers/vozila_provider.dart';
 import '../theme/app_theme.dart';
 
