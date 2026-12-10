@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'screens/garage_screen.dart';
+import 'screens/history_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/map_screen.dart';
 import 'theme/app_theme.dart';
 
 void main() async {
@@ -44,9 +46,12 @@ class _GlavnaNavigacijaState extends State<GlavnaNavigacija> {
   Widget build(BuildContext context) {
     final ekrani = [
       HomeScreen(onOtvoriMapu: () => setState(() => _trenutniIndex = 1)),
-      const Center(child: Text('Mapa Zenice - uskoro')), // Ovdje ide MapScreen
-      const Center(child: Text('Historija - uskoro')),   // Ovdje ide HistoryScreen
-
+      const MapScreen(),
+      const HistoryScreen(),
+      const Padding(
+        padding: EdgeInsets.only(bottom: 85),
+        child: GarageScreen(),
+      ),
     ];
 
     return Scaffold(
