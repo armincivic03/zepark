@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const Color background = Color(0xFFF4F4F6);
-  static const Color surface = Colors.white;
-  static const Color dark = Color(0xFF1C1C1E);
-  static const Color lime = Color(0xFFD6F85A);
-  static const Color textGrey = Color(0xFF8E8E93);
-  static const Color borderLight = Color(0xFFE5E5EA);
+  static const Color background = Color(0xFFF4F6F4); // Svijetla neutralna pozadina
+  static const Color surface = Colors.white;         // Čista bijela za kartice
+  static const Color dark = Color(0xFF14452F);       // Duboka zenička zelena (zamjenjuje crnu)
+  static const Color lime = Color(0xFFF5C400);       // Zenička zlatno-žuta sa grba (zamjenjuje limetu)
+  static const Color textGrey = Color(0xFF6E7772);
+  static const Color borderLight = Color(0xFFE0E6E2);
 }
 
 ThemeData buildZeParkTheme() {
@@ -15,6 +15,8 @@ ThemeData buildZeParkTheme() {
     scaffoldBackgroundColor: AppColors.background,
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.dark,
+      primary: AppColors.dark,
+      secondary: AppColors.lime,
       surface: AppColors.surface,
     ),
     appBarTheme: const AppBarTheme(

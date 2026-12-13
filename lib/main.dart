@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'providers/auth_provider.dart';
+import 'screens/auth_screen.dart';
 import 'screens/garage_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/home_screen.dart';
@@ -11,6 +13,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Hive.initFlutter();
+  await Hive.openBox('korisniciBox');
   await Hive.openBox('vozilaBox');
   await Hive.openBox('karteBox');
   await Hive.openBox('postavkeBox');
@@ -18,16 +21,20 @@ void main() async {
   runApp(const ProviderScope(child: ZeParkApp()));
 }
 
-class ZeParkApp extends StatelessWidget {
+class ZeParkApp extends ConsumerWidget {
   const ZeParkApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final trenutniKorisnik = ref.watch(authProvider);
+
     return MaterialApp(
       title: 'ZePark',
       debugShowCheckedModeBanner: false,
       theme: buildZeParkTheme(),
-      home: const GlavnaNavigacija(),
+      home: trenutniKorisnik == null
+          ? const AuthScreen()
+          : const GlavnaNavigacija(),
     );
   }
 }
@@ -48,10 +55,7 @@ class _GlavnaNavigacijaState extends State<GlavnaNavigacija> {
       HomeScreen(onOtvoriMapu: () => setState(() => _trenutniIndex = 1)),
       const MapScreen(),
       const HistoryScreen(),
-      const Padding(
-        padding: EdgeInsets.only(bottom: 85),
-        child: GarageScreen(),
-      ),
+      const GarageScreen(),
     ];
 
     return Scaffold(
