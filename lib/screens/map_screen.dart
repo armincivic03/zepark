@@ -194,6 +194,7 @@ class _MapScreenState extends State<MapScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Zona i radno vrijeme
             Row(
               children: [
                 Container(
@@ -214,12 +215,43 @@ class _MapScreenState extends State<MapScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 14),
+
+            // Slika lokacije (sa fallback pozadinom ako slika još ne postoji)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(18),
+              child: SizedBox(
+                height: 150,
+                width: double.infinity,
+                child: lokacija.slikaPutanja != null
+                    ? Image.asset(
+                  lokacija.slikaPutanja!,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Container(
+                    color: AppColors.dark,
+                    child: const Center(
+                      child: Icon(Icons.local_parking, color: AppColors.lime, size: 42),
+                    ),
+                  ),
+                )
+                    : Container(
+                  color: AppColors.dark,
+                  child: const Center(
+                    child: Icon(Icons.local_parking, color: AppColors.lime, size: 42),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+
+            // Naziv ulice
             Text(
               lokacija.nazivUlice,
               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
+
+            // Cijene
             Row(
               children: [
                 Expanded(
@@ -266,6 +298,8 @@ class _MapScreenState extends State<MapScreen> {
               ],
             ),
             const SizedBox(height: 20),
+
+            // Dugme za odabir mjesta
             SizedBox(
               width: double.infinity,
               height: 54,
@@ -297,4 +331,4 @@ class _MapScreenState extends State<MapScreen> {
       ),
     );
   }
-}
+  }

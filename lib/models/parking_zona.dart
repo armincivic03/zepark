@@ -4,11 +4,13 @@ import 'package:latlong2/latlong.dart';
 class ParkingLokacija{
   final String nazivUlice;
   final LatLng koordinate;
-
+  final String? slikaPutanja;
+  
   const ParkingLokacija({
     required this.nazivUlice,
     required this.koordinate,
-  });
+    this.slikaPutanja,
+  }); 
 }
 
 class ParkingZona {

@@ -50,7 +50,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final sveKarte = ref.watch(karteProvider);
     final aktivneKarte = sveKarte.where((k) => k.jeAktivna).toList();
 
-
     final List<({ParkingZona zona, ParkingLokacija lokacija, int slobodno})> prikazLokacija = [];
     int brojac = 24;
     for (final z in zenicaZone) {
@@ -66,7 +65,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 100),
         children: [
-
+          // Gornji red: Naslov + Novčanik (očišćen bez dugmeta za mapu)
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -74,49 +73,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 'Parking u Zenici',
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.dark),
               ),
-              Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      ref.read(balansProvider.notifier).dopuniRacun(10.0);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Novčanik dopunjen za +10.00 KM')),
-                      );
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      decoration: BoxDecoration(
-                        color: AppColors.lime,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        '${balans.toStringAsFixed(2)} KM',
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-                      ),
-                    ),
+              GestureDetector(
+                onTap: () {
+                  ref.read(balansProvider.notifier).dopuniRacun(10.0);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Novčanik dopunjen za +10.00 KM')),
+                  );
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: AppColors.lime,
+                    borderRadius: BorderRadius.circular(20),
                   ),
-                  const SizedBox(width: 8),
-                  GestureDetector(
-                    onTap: widget.onOtvoriMapu,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Text(
-                        'Mapa',
-                        style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
-                      ),
-                    ),
+                  child: Text(
+                    '${balans.toStringAsFixed(2)} KM',
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
                   ),
-                ],
+                ),
               ),
             ],
           ),
           const SizedBox(height: 16),
 
-
+          // Filter pilule za zone
           SizedBox(
             height: 40,
             child: ListView(
@@ -133,9 +113,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
           const SizedBox(height: 18),
 
-
+          // Horizontalne kartice parkirališta sa slikama
           SizedBox(
-            height: 215,
+            height: 220,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: prikazLokacija.length,
@@ -164,40 +144,56 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-
-                        Container(
-                          height: 95,
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: AppColors.dark,
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Align(
-                                alignment: Alignment.topRight,
-                                child: Icon(Icons.local_parking,
-                                    color: Colors.white.withOpacity(0.25), size: 32),
-                              ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: AppColors.lime,
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Text(
-                                  '${stavka.slobodno} slobodnih mjesta',
-                                  style: const TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppColors.dark,
+                        // Slika lokacije sa tamnim gradijentom i značkom slobodnih mjesta
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: SizedBox(
+                            height: 100,
+                            width: double.infinity,
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                if (stavka.lokacija.slikaPutanja != null)
+                                  Image.asset(
+                                    stavka.lokacija.slikaPutanja!,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, __, ___) => _fallbackPozadina(),
+                                  )
+                                else
+                                  _fallbackPozadina(),
+                                Container(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        Colors.transparent,
+                                        Colors.black.withOpacity(0.55),
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
+                                Positioned(
+                                  left: 8,
+                                  bottom: 8,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.lime,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Text(
+                                      '${stavka.slobodno} slobodnih mjesta',
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.bold,
+                                        color: AppColors.dark,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -227,7 +223,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
           const SizedBox(height: 24),
 
-          // Sekcija
+          // Sekcija aktivnih / nedavnih parkinga
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -338,6 +334,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
+  Widget _fallbackPozadina() {
+    return Container(
+      color: AppColors.dark,
+      child: Center(
+        child: Icon(
+          Icons.local_parking,
+          color: Colors.white.withOpacity(0.25),
+          size: 38,
+        ),
+      ),
+    );
+  }
+
   Widget _buildFilterPilula(String id, String tekst) {
     final selektovan = odabraniFilter == id;
     return GestureDetector(
@@ -358,5 +367,4 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ),
       ),
     );
-  }
-}
+  }}
